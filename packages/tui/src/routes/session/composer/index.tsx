@@ -58,8 +58,8 @@ export function Composer(props: ComposerProps) {
     enabled: () => props.open,
     priority: 1,
     commands: [
-      { bind: "left", title: "Previous tab", group: "Composer", run: () => switchTab(-1) },
-      { bind: "right", title: "Next tab", group: "Composer", run: () => switchTab(1) },
+      { id: "session.child.previous", bind: "left", title: "Previous tab", group: "Composer", run: () => switchTab(-1) },
+      { id: "session.child.next", bind: "right", title: "Next tab", group: "Composer", run: () => switchTab(1) },
       { bind: "escape", title: "Close composer", group: "Composer", run: close },
       { bind: "ctrl+c", title: "Close composer", group: "Composer", run: close },
     ],

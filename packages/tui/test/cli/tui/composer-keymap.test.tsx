@@ -288,6 +288,31 @@ test("composer tabs switch by mouse and keyboard", async () => {
   }
 })
 
+test("configured child session bindings switch composer tabs", async () => {
+  const composer = await renderComposer("subagents", {
+    "session.child.next": "ctrl+n",
+    "session.child.previous": "ctrl+p",
+  })
+  try {
+    expect(composer.app.captureCharFrame()).toContain("First")
+
+    composer.app.mockInput.pressArrow("right")
+    await composer.app.renderOnce()
+    expect(composer.app.captureCharFrame()).toContain("First")
+    expect(composer.app.captureCharFrame()).not.toContain("bun test")
+
+    composer.app.mockInput.pressKey("n", { ctrl: true })
+    await composer.app.renderOnce()
+    expect(composer.app.captureCharFrame()).toContain("bun test")
+
+    composer.app.mockInput.pressKey("p", { ctrl: true })
+    await composer.app.renderOnce()
+    expect(composer.app.captureCharFrame()).toContain("First")
+  } finally {
+    composer.app.renderer.destroy()
+  }
+})
+
 test("shell list shows one line per command", async () => {
   const composer = await renderComposer("shell", {})
   try {
